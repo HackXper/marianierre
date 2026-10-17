@@ -81,7 +81,7 @@ const translations = {
   contact_eyebrow: { it: "Contatti", en: "Contact" },
   contact_title: { it: "Parliamo del tuo progetto", en: "Let's talk about your project" },
   contact_sub: { it: "Richiedi un preventivo o scrivici per maggiori informazioni sui nostri prodotti e sulle nostre capacità produttive.", en: "Request a quote or write to us for more information about our products and production capabilities." },
-  contact_address: { it: "[Indirizzo], La Morra (CN), Italia", en: "[Street Address], La Morra (CN), Italy" },
+  contact_address: { it: "Cerretto, 10, 12064 La Morra (CN), Italia", en: "Cerretto, 10, 12064 La Morra (CN), Italy" },
   contact_hours: { it: "Lun–Ven: 8:00–17:00", en: "Mon–Fri: 8:00 AM–5:00 PM" },
 
   form_name: { it: "Nome e Cognome", en: "Full Name" },
