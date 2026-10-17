@@ -40,7 +40,7 @@ const translations = {
   prod5_title: { it: "Serbatoi e Vasche", en: "Tanks & Vats" },
   prod5_text: { it: "Serbatoi, vasche e contenitori saldati in acciaio al carbonio e inox, per uso industriale e di processo.", en: "Welded tanks, vats and containers in carbon steel and stainless steel, for industrial and process use." },
   prod6_title: { it: "Lavorazioni Conto Terzi", en: "Custom Contract Work" },
-  prod6_text: { it: "Produzione su misura secondo il disegno del cliente, dalla singola pezza prototipale alla produzione in serie continuativa.", en: "Custom production to the customer's drawing, from a single prototype piece to continuous serial production." },
+  prod6_text: { it: "Produzione su misura secondo il disegno del cliente: strutture e piattaforme speciali, come questa realizzata su misura per un macchinario specifico, dalla singola pezza alla produzione in serie.", en: "Custom production to the customer's drawing: special structures and platforms, like this one built specifically for a particular machine, from a single piece to serial production." },
 
   process_eyebrow: { it: "Come Lavoriamo", en: "How We Work" },
   process_title: { it: "Il nostro processo di produzione", en: "Our production process" },
