@@ -1,30 +1,61 @@
-const CSP = [
-  "default-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src https://fonts.gstatic.com",
-  "img-src 'self' data:",
-  "script-src 'self'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-  "object-src 'none'",
-].join("; ");
+function buildCSP(nonce) {
+  return [
+    "default-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    `script-src 'self' 'nonce-${nonce}'`,
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+    "object-src 'none'",
+  ].join("; ");
+}
+
+function makeNonce() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
+}
+
+const CANONICAL_HOST = "marianierre.it";
+const REDIRECT_HOSTS = new Set(["marianierre.com", "www.marianierre.com", "www.marianierre.it"]);
 
 export default {
   async fetch(request, env) {
-    const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
+    const url = new URL(request.url);
 
-    headers.set("Content-Security-Policy", CSP);
+    if (REDIRECT_HOSTS.has(url.hostname)) {
+      url.hostname = CANONICAL_HOST;
+      return Response.redirect(url.toString(), 301);
+    }
+
+    const assetResponse = await env.ASSETS.fetch(request);
+    const contentType = assetResponse.headers.get("content-type") || "";
+    const nonce = makeNonce();
+    const headers = new Headers(assetResponse.headers);
+    let body = assetResponse.body;
+
+    if (contentType.includes("text/html")) {
+      const country = (request.cf && request.cf.country) || "";
+      const script = `<script nonce="${nonce}">window.__visitorCountry=${JSON.stringify(country)};</script>`;
+      body = (await assetResponse.text()).replace("</head>", script + "</head>");
+      headers.delete("content-length");
+      headers.delete("content-encoding");
+    }
+
+    headers.set("Content-Security-Policy", buildCSP(nonce));
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("X-Frame-Options", "SAMEORIGIN");
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
+    return new Response(body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
       headers,
     });
   },

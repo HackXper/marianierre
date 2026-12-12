@@ -19,14 +19,17 @@
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
   }
 
-  function defaultLanguageForDomain() {
+  function defaultLanguageForVisitor() {
+    if (typeof window.__visitorCountry === "string" && window.__visitorCountry) {
+      return window.__visitorCountry === "IT" ? "it" : "en";
+    }
     return window.location.hostname.endsWith(".com") ? "en" : "it";
   }
 
   function initLanguage() {
     let saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    applyLanguage(saved || defaultLanguageForDomain());
+    applyLanguage(saved || defaultLanguageForVisitor());
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
