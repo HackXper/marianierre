@@ -26,21 +26,8 @@ const translations = {
   about_f4: { it: "Movimentazione di carichi pesanti fino a 10 tonnellate", en: "Handling of heavy loads up to 10 tons" },
 
   products_eyebrow: { it: "Cosa Facciamo", en: "What We Do" },
-  products_title: { it: "Capacità produttiva e lavorazioni su misura", en: "Production capability & custom fabrication" },
-  products_sub: { it: "Lavoriamo su commessa per aziende terze: dal disegno del cliente alla saldatura e consegna, con flessibilità su dimensioni, materiali e volumi di produzione.", en: "We work on commission for other companies: from the customer's drawing to welding and delivery, with flexibility on size, materials and production volumes." },
-
-  prod1_title: { it: "Produzione in Piccola e Grande Serie", en: "Small & Large Batch Production" },
-  prod1_text: { it: "Processi organizzati e ripetibili, in grado di gestire sia prototipi e piccole serie sia volumi produttivi elevati, mantenendo standard qualitativi costanti.", en: "Organized, repeatable processes able to handle prototypes and small batches as well as high production volumes, while maintaining consistent quality standards." },
-  prod2_title: { it: "Movimentazione Carichi Pesanti", en: "Heavy Load Handling" },
-  prod2_text: { it: "Due carri ponte da 10 tonnellate ciascuno ci permettono di movimentare e lavorare elementi di grandi dimensioni e peso elevato, anche in ambito navale e logistico.", en: "Two 10-tonne gantry cranes let us move and work on large, heavy components, including maritime and logistics applications." },
-  prod3_title: { it: "Saldatura Manuale di Precisione", en: "Precision Manual Welding" },
-  prod3_text: { it: "Ogni pezzo è saldato interamente a mano da personale esperto, garantendo qualità costante anche su geometrie complesse.", en: "Every piece is welded entirely by hand by experienced staff, ensuring consistent quality even on complex geometries." },
-  prod4_title: { it: "Carpenteria Metallica su Misura", en: "Custom Metal Fabrication" },
-  prod4_text: { it: "Taglio, assemblaggio e saldatura di strutture in ferro, acciaio inox e alluminio, progettate in base alle specifiche del cliente.", en: "Cutting, assembly and welding of structures in iron, stainless steel and aluminum, built to the customer's specifications." },
-  prod5_title: { it: "Tempi di Consegna e Flessibilità", en: "Fast Delivery & Flexibility" },
-  prod5_text: { it: "Massima flessibilità sui disegni del cliente, con tempi di consegna rapidi e un referente tecnico dedicato a ogni commessa.", en: "Maximum flexibility on customer drawings, with fast delivery times and a dedicated technical contact for every job." },
-  prod6_title: { it: "Lavorazioni Conto Terzi", en: "Contract Manufacturing" },
-  prod6_text: { it: "Produzione su misura secondo il disegno del cliente: strutture e piattaforme speciali, come questa realizzata su misura per un macchinario specifico, dalla singola pezza alla produzione in serie.", en: "Custom production to the customer's drawing: special structures and platforms, like this one built specifically for a particular machine, from a single piece to serial production." },
+  products_title: { it: "Lavorazioni su misura e produzione in serie", en: "Custom fabrication and serial production" },
+  products_text: { it: "Lavoriamo come partner conto terzi per altre aziende: realizziamo componenti e strutture su misura secondo il disegno del cliente, dalla singola pezza prototipale alla produzione in serie di grandi volumi, mantenendo sempre gli stessi standard di qualità e gli stessi tempi di consegna affidabili.", en: "We work as a contract manufacturing partner for other companies: we build custom components and structures to the customer's drawing, from a single prototype piece to large-volume serial production, always keeping the same quality standards and reliable delivery times." },
 
   process_eyebrow: { it: "Come Lavoriamo", en: "How We Work" },
   process_title: { it: "Il nostro processo di produzione", en: "Our production process" },
