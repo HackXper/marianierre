@@ -65,6 +65,18 @@
     if (el) el.textContent = new Date().getFullYear();
   }
 
+  function initSmoothAnchors() {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const id = link.getAttribute("href").slice(1);
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
   function initHeroSlider() {
     const slides = document.querySelectorAll(".hero-slide");
     const dots = document.querySelectorAll(".hero-dot");
@@ -102,5 +114,6 @@
     initContactForm();
     initYear();
     initHeroSlider();
+    initSmoothAnchors();
   });
 })();
