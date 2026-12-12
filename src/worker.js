@@ -32,7 +32,14 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    const assetResponse = await env.ASSETS.fetch(request);
+    // Drop conditional headers so we always get a full body back to inject
+    // into, instead of a 304 that skips the injection entirely.
+    const assetHeaders = new Headers(request.headers);
+    assetHeaders.delete("if-none-match");
+    assetHeaders.delete("if-modified-since");
+    const assetRequest = new Request(request.url, { method: request.method, headers: assetHeaders });
+
+    const assetResponse = await env.ASSETS.fetch(assetRequest);
     const contentType = assetResponse.headers.get("content-type") || "";
     const nonce = makeNonce();
     const headers = new Headers(assetResponse.headers);
@@ -44,6 +51,8 @@ export default {
       body = (await assetResponse.text()).replace("</head>", script + "</head>");
       headers.delete("content-length");
       headers.delete("content-encoding");
+      headers.delete("etag");
+      headers.set("Cache-Control", "no-store");
     }
 
     headers.set("Content-Security-Policy", buildCSP(nonce));
